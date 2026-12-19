@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dear Someone • Christmas Post</title>
+<link rel="stylesheet" href="style.css?v=christmas1"><link rel="stylesheet" href="holiday.css">
+<header><button class="brand" onclick="home()">✦ Dear Someone</button><nav><span>01 Pick</span><span>02 Open</span><span>03 Keep</span></nav><aside><button id="album">Stamps</button><button id="library">Your letters</button><button id="sound" aria-label="Toggle sound"></button></aside></header>
+<main id="lobby">
+<div class="word" aria-hidden="true">Christmas</div>
+<section class="intro"><h1>Merry <br>Christmas!</h1><p>A little Christmas wish,<br>sealed just for you.</p><button class="red" id="pick">Try your luck ↗</button><div id="modes"></div></section>
+<div class="cabinet">
+<div class="frame"></div><div id="chute"><div class="env" hidden></div></div><div id="slot"></div>
+<div class="glass"><div id="rail"><div id="cord"></div><div id="claw">
+<svg viewBox="0 0 120 148"><defs><linearGradient id="metal"><stop stop-color="#301813"/><stop offset=".2" stop-color="#eed8cc"/><stop offset=".34" stop-color="white"/><stop offset=".5" stop-color="#623c31"/><stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="#301409"/></linearGradient></defs>
+<g fill="url(#metal)" stroke="#532e27" stroke-width=".55"><rect x="48" y="0" width="24" height="63" rx="6"/><rect x="41" y="39" width="38" height="22" rx="4"/><rect x="45" y="18" width="30" height="6"/><path id="finger" d="M49 48Q-20 72 19 138Q-8 76 51 59Z"/><use href="#finger" transform="translate(120) scale(-1 1)"/><path d="M57 55Q72 92 60 144L52 56Z"/></g></svg><div class="env" id="prize"></div></div></div></div>
+<div id="deck"><div id="stick" role="slider" tabindex="0" aria-label="Move claw" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0"><i></i></div><button id="grab" aria-label="Grab a letter"></button></div></div>
+<div id="tray"><button id="coin" aria-label="Insert free coin">✦</button><small id="hint">Tap coin</small></div><button id="write"><span>Write a letter ↗</span><div class="env"></div></button>
+<footer><span>North Pole Post Office</span><span id="count"></span></footer></main>
+<main id="reveal" hidden><h1>A Christmas wish for you.</h1><button class="env" id="sealed" aria-label="Open letter"><i class="stamp"></i></button><button class="red" id="openBtn">Open letter ↗</button></main>
+<main id="desk" hidden><form id="editor"><div class="rabbit"></div><p>Write a Christmas wish.</p>
+<label>Title · optional<input id="subject" maxlength="48"></label>
+<label>Your message<textarea required id="message" rows="4"></textarea></label>
+<label>From<input id="sign" value="S X Y" readonly></label>
+<div id="stamps"></div><div id="tools"></div><button class="red">Seal & save ↗</button><button type="button" id="cancel">Cancel</button></form>
+<section id="preview"><small>Letter preview</small><div class="env"><i class="stamp"></i><b id="serial"></b></div><article><div class="ink" tabindex="0"><strong></strong><div id="bodyText"></div><div id="signature"></div></div></article></section>
+<div id="readActions"><button class="red" id="edit">Edit note ↗</button><button onclick="home()">Back to machine</button></div></main>
+<dialog id="box"><button onclick="box.close()" style="float:right">Close ×</button><h1>Your letters</h1><div id="items"></div><button class="red" id="newLetter">Write a letter ↗</button></dialog>
+<dialog id="extras"></dialog><canvas id="fx"></canvas><output aria-live="polite"></output><script src="three.js"></script><script src="motor.js"></script><script src="app.js?v=christmas1"></script><script src="extras.js?v=christmas1"></script><script src="arcade.js?v=christmas1"></script></html>
