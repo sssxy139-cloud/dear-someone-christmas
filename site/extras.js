@@ -15,7 +15,7 @@ function celebrate(gold){
  g.save();g.globalAlpha=Math.min(1,Math.max(0,(d.burst?1.55:2.3)-t));g.translate(d.x+d.dx*t,d.y+d.dy*t+(d.burst?65:300)*t*t);g.rotate(d.burst?Math.atan2(d.dy+t*130,d.dx):t*d.dx*.03)
  g.fillStyle=d.color
  if(d.burst)g.fillRect(-8,0,12,2)
- else{g.font='18px serif';g.fillText(d.dx>0?'✦':'❄',0,0)}
+ else{g.font='18px serif';g.fillText(d.dx>0?'✦':'♥',0,0)}
  g.restore()
  }
  requestAnimationFrame(frame)

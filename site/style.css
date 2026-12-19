@@ -106,3 +106,10 @@ output{pointer-events:none;bottom:auto;top:10%;width:max-content;max-width:90%}
 @keyframes peek{0%,45%,100%{transform:translateY(1px)}55%,66%{transform:translateY(-7px) rotate(6deg)}75%{transform:rotate(-3deg)}}
 .focusing #visitor,.focusing #trail{opacity:0}
 @media(max-aspect-ratio:1/1),(max-width:760px){#visitor{right:2%;bottom:41%;width:18%}#trail{left:6%;bottom:6%;width:25%}}
+
+/* Keep the paper tint on the envelope through each stage of the grab. */
+.env[data-paper]{isolation:isolate;background:none}
+.env[data-paper]:after{content:'';position:absolute;inset:0;z-index:-1;background:url(art.png) 92.9% 16.95%/229% auto no-repeat;filter:var(--paper-tint,none)}
+[data-paper="1"]{--paper-tint:sepia(.33) saturate(2.6) hue-rotate(310deg)}
+[data-paper="2"]{--paper-tint:brightness(.68) sepia(1) saturate(3.8) hue-rotate(305deg)}
+[data-paper="3"]{--paper-tint:sepia(.55) hue-rotate(165deg) saturate(1.6) brightness(.92)}

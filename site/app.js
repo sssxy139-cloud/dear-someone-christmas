@@ -1,19 +1,7 @@
 const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)]
 const letters=JSON.parse(localStorage.getItem('dear-v1')||'[]')
-const sender='S X Y'
-const wishes=[
- ['Christmas morning','May the coffee stay hot and the wrapping paper fly. Merry Christmas!'],
- ['Under the tree','My favorite gift this year was all the ordinary days I got to spend with you.'],
- ['A snowy wish','May the first snow catch you somewhere warm, with someone you love.'],
- ['For a quiet night','I hope tonight brings soft lights, a good book and a little time just for you.'],
- ['Across the miles','If I could fold a hug into this letter, you’d have one right now. Merry Christmas!'],
- ['One more cookie','May your cocoa have extra marshmallows and the last cookie be yours.'],
- ['A little sparkle','I hope you find a bit of Christmas magic in the smallest moments today.'],
- ['For the year ahead','May the new year bring you good news and a hundred reasons to smile.']
-].map(([title,text],i)=>({title,text,from:sender,holiday:i+1}))
 function drawLetter(){
- const note=letters.concat(wishes)[rand(letters.length+wishes.length+1)]
- return {...fresh(),...structuredClone(note),from:sender}
+ return structuredClone(letters[rand(letters.length+1)]||fresh())
 }
 let current,ctx,busy=false,pos=0,audible=localStorage.mute!=='yes',timer,dirty=false
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -41,7 +29,7 @@ function show(page){
 function leave(){return !busy&&(!dirty||confirm('Discard your unsaved changes?'))}
 function home(){
  if(!leave())return
- dirty=false;show(lobby);count.textContent=letters.length+' saved · '+(letters.length+wishes.length+1)+' in play'
+ dirty=false;show(lobby);count.textContent=letters.length+' saved · '+(letters.length+1)+' in play'
  animate(lobby,[{opacity:0},{opacity:1}],360)
 }
 function move(n){
@@ -58,7 +46,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}
  if(e.code==='Space'&&e.target===document.body){e.preventDefault();play()}
 })
-function fresh(){return {title:'',text:'',from:sender,animal:rand(4),paper:rand(4)}}
+function fresh(){return {title:'',text:'',from:'',animal:rand(4),paper:rand(4)}}
 function dress(el,note){
  el.dataset.paper=note.paper??0
  const wax=el.querySelector('.wax')
@@ -86,7 +74,7 @@ async function play(){
  rare=!miss&&Math.random()<.10
 
  sealed.classList.toggle('gold',rare)
- $('#reveal h1').textContent=rare?'A golden Christmas!':'Christmas mail for you.'
+ $('#reveal h1').textContent=rare?'A golden letter!':'Something just for you.'
  tone(260,.16,0,110)
  const c=$('.cabinet')
 
@@ -147,8 +135,8 @@ function render(){
 }
 function view(editing){
  show(desk);dirty=false;editor.hidden=!editing;readActions.hidden=editing
- subject.value=current.title;message.value=current.text;sign.value=sender
- serial.textContent=current.holiday?'XMAS · 0'+current.holiday:'NO. '+String((current.id?letters.findIndex(l=>l.id===current.id):letters.length)+1).padStart(3,'0')
+ subject.value=current.title;message.value=current.text;sign.value=current.from
+ serial.textContent='NO. '+String((current.id?letters.findIndex(l=>l.id===current.id):letters.length)+1).padStart(3,'0')
  decorate();render();layout();selectSticker(-1);$('.ink').scrollTop=0
 }
 sealed.onclick=openBtn.onclick=async()=>{
@@ -157,7 +145,7 @@ sealed.onclick=openBtn.onclick=async()=>{
  tone(190,.12,0,55);tone(320,.1,.08,80)
  await animate($('#sealed .wax'),[{rotate:'0deg'},{rotate:'-16deg',scale:'1.18'},{translate:'0 -30px',opacity:0}],380);tone(600,.25,0,1100)
  const start=sealed.getBoundingClientRect()
- view(!current.id&&!current.holiday);busy=false
+ view(!current.id);busy=false
  void Promise.all([fly({getBoundingClientRect:()=>start},$('#preview .env'),650),
  animate($('article'),[{transform:'translateY(25%) scale(.76)',opacity:0},{transform:'translateY(25%) scale(.76)',opacity:0,offset:.38},{transform:'translateY(-4%) rotate(-2deg)',opacity:1,offset:.84},{transform:'none'}],1260),
  animate(editor.hidden?readActions:editor,[{opacity:0},{opacity:1}],800)])
@@ -173,8 +161,7 @@ editor.onsubmit=e=>{
  sealDialog()
 }
 function saveNote(){
- const item={...current,id:current.id||Date.now(),title:subject.value,text:message.value,from:sender,animal:current.animal}
- delete item.holiday
+ const item={...current,id:current.id||Date.now(),title:subject.value,text:message.value,from:sign.value,animal:current.animal}
  let next=letters.map(l=>l.id===item.id?item:l);if(!current.id)next.push(item)
  try{localStorage.setItem('dear-v1',JSON.stringify(next))}catch{return notify('Storage full. Copy your note before leaving.')}
  letters.splice(0,letters.length,...next);pile.forEach(({el})=>fillEnvelope(el));dirty=false;home();tone(660);tone(990,.32,.1);notify('Saved to your machine ✦')

@@ -140,19 +140,3 @@ lobby.insertAdjacentHTML('beforeend',`<svg id="visitor" aria-hidden="true" viewB
 <path stroke="#607894" d="M121 25q-1 12-10 13 10 0 12 11 0-11 10-13-10 0-12-11Z"/>
 <path d="M22 72q-16-10-8-14 5-2 7 4 6-9 10-3 2 5-9 13Z"/></svg>
 <svg id="trail" aria-hidden="true" viewBox="0 0 240 65" fill="none" stroke="#8c2335" stroke-width="1.5"><path stroke-dasharray="4 5" d="M2 42Q65 9 110 37C151 66 163 18 141 22S126 74 212 20"/><path fill="#fff4df" d="M202 15l14 3 8-12-2 14 13 6-15 1-4 14-4-14-15-2 13-5Z"/></svg>`)
-
-lobby.insertAdjacentHTML('afterbegin',`<svg aria-hidden="true" class="winter" viewBox="0 0 1400 360" preserveAspectRatio="none">
-<defs><g id="fir"><path fill="#663024" d="M-5 0V-61H5V0Z"/><path fill="currentColor" d="M0-200L-38-121 -22-126 -54-71 -30-78 -69-15 0-28 60-14 32-75 49-71 19-130 34-126Z"/><path fill="#fff" opacity=".17" d="M0-200L-38-121 -22-126 -54-71 -30-78 -69-15 0-28Z"/><path fill="ivory" d="M0-201L-19-160 -5-168 0-164 5-170 16-163Z"/></g></defs>
-<path fill="#e4e6d7" d="M0 120Q300 330 780 265T1400 85V360H0Z"/>
-<g color="#91aba0"><use href="#fir" transform="translate(1310 204) scale(.72)"/><use href="#fir" transform="translate(93 227) scale(.48)"/></g>
-<path fill="#fffefa" d="M0 178Q395 231 570 295T1400 154V360H0Z"/>
-<g color="#245744"><use href="#fir" transform="translate(12 245) scale(.92)"/><use href="#fir" transform="translate(1386 209) scale(.93)"/></g>
-<g color="#447562"><use href="#fir" transform="translate(70 264) scale(.41)"/><use href="#fir" transform="translate(1330 258) scale(.52)"/></g>
-<path fill="#f4f2e8" d="M0 235Q530 370 1400 220V360H0Z"/></svg><div class="snowfall" aria-hidden="true"></div>`)
-for(let i=0;i<42;i++){
- const flake=document.createElement('i')
- flake.style.cssText='left:'+rand(100)+'%;width:'+(3+rand(6))+'px;animation-duration:'+(10+rand(13))+'s;animation-delay:-'+rand(24)+'s'
- $('.snowfall').append(flake)
-}
-$('.peek').insertAdjacentHTML('beforeend','<path fill="#b1202c" d="M49 64Q61 12 111 46L104 52Q83 41 96 64Z"/><path fill="#fff" d="M48 60Q71 53 98 60L98 69Q72 62 48 70Z"/><circle cx="109" cy="49" r="7" fill="white"/>')
-$('.cabinet').insertAdjacentHTML('beforeend',`<svg class="sprig" aria-hidden="true" viewBox="0 0 160 110"><path fill="#174834" d="M85 74Q63 68 54 92Q41 76 12 89Q20 69 3 57Q31 59 36 42Q52 60 85 61Z"/><path fill="#326749" d="M77 69Q89 42 71 27Q91 29 106 1Q113 22 140 15Q124 36 146 44Q108 49 87 75Z"/><path fill="none" stroke="#d7b665" stroke-width="2" d="M17 72L81 67 118 27"/><g fill="#bb1626" stroke="#7e1717" stroke-width="2"><circle cx="70" cy="60" r="15"/><circle cx="99" cy="63" r="15"/><circle cx="83" cy="86" r="16"/></g><path stroke="ivory" stroke-width="4" stroke-linecap="round" d="M63 55l3-2m26 6 3-3M75 82l4-4"/></svg>`)
