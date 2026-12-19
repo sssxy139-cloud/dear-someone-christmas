@@ -45,3 +45,476 @@ strong{background:#16513d}
 .frame:before{content:'CHRISTMAS POST';position:absolute;top:4%;left:27%;width:61%;height:6%;display:grid;place-items:center;background:radial-gradient(ellipse,#fffef6 40%,#fce9d1);color:#75251f;font:600 5.3cqw Georgia,serif;letter-spacing:.09em;transform:rotate(3deg);box-shadow:0 0 5px #ffeedc}
 .frame{container-type:inline-size}
 #sealed:disabled{opacity:1}
+
+
+/* Keep the original desktop scene, and let compact screens scroll in normal flow. */
+header {
+  gap: 12px;
+}
+
+header aside {
+  flex-shrink: 0;
+}
+
+#reveal {
+  position: relative;
+  inset: auto;
+  min-height: 91svh;
+  padding: 24px 5%;
+}
+
+#lobby:not([hidden]) + #reveal {
+  position: absolute;
+  inset: 9svh 0 auto;
+}
+
+#reveal h1 {
+  max-width: 90%;
+  overflow-wrap: break-word;
+}
+
+#sealed {
+  flex-shrink: 0;
+  width: min(80vw, 70svh, 620px);
+}
+
+dialog {
+  max-width: calc(100% - 24px);
+  max-height: 85dvh;
+  overflow: auto;
+}
+
+@media (max-width: 900px), (max-aspect-ratio: 1/1) {
+  body {
+    display: flex;
+    flex-direction: column;
+    background-attachment: scroll;
+  }
+
+  header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "brand actions" "steps steps";
+    height: auto;
+    min-height: 78px;
+    padding: 8px 4% 4px;
+    gap: 4px 10px;
+  }
+
+  .brand {
+    grid-area: brand;
+    justify-self: start;
+    font-size: clamp(19px, 4.8vw, 30px);
+    white-space: nowrap;
+  }
+
+  header aside {
+    grid-area: actions;
+    gap: clamp(6px, 2vw, 16px);
+  }
+
+  header aside button {
+    font-size: clamp(10px, 2.6vw, 13px);
+    letter-spacing: 0;
+    white-space: nowrap;
+    min-height: 40px;
+  }
+
+  #sound {
+    width: 40px;
+    height: 40px;
+  }
+
+  nav {
+    grid-area: steps;
+    position: static;
+    display: flex;
+    justify-content: center;
+    translate: none;
+    gap: clamp(16px, 6vw, 42px);
+    font-size: 10px;
+  }
+
+  nav span {
+    padding: 3px 0;
+  }
+
+  #lobby {
+    --cabinet-height: clamp(260px, min(110vw, calc(100svh - 290px)), 560px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto minmax(24px, 1fr);
+    align-items: start;
+    justify-items: center;
+    gap: 8px 0;
+    height: auto;
+    min-height: 0;
+    flex: 1 0 auto;
+    padding: 12px 4% 8px;
+    overflow: hidden;
+  }
+
+  .word {
+    top: 0;
+    font-size: min(23vw, 140px);
+  }
+
+  .cabinet {
+    grid-area: 1 / 2;
+    position: relative;
+    left: auto;
+    top: auto;
+    translate: none;
+    height: var(--cabinet-height);
+    z-index: 1;
+  }
+
+  #tray {
+    grid-area: 1 / 1;
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: min(82px, 100%);
+    align-self: end;
+    justify-self: end;
+    margin-bottom: calc(var(--cabinet-height) * .18);
+  }
+
+  #stick,
+  #grab {
+    min-height: 42px;
+  }
+
+  #coin {
+    width: 44px;
+    height: 44px;
+  }
+
+  #tray:before {
+    top: 24px;
+  }
+
+  #hint {
+    font-size: 10px;
+    margin-top: 12px;
+  }
+
+  #visitor {
+    grid-area: 1 / 3;
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: min(100%, 100px);
+    align-self: end;
+    justify-self: start;
+    margin-bottom: calc(var(--cabinet-height) * .14);
+  }
+
+  #trail {
+    display: none;
+  }
+
+  .intro {
+    grid-area: 2 / 1 / 3 / -1;
+    position: relative;
+    left: auto;
+    top: auto;
+    translate: none;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    z-index: 2;
+  }
+
+  .intro h1 {
+    font-size: clamp(31px, 8vw, 58px);
+    margin: 0 0 8px;
+  }
+
+  .intro h1 br {
+    display: none;
+  }
+
+  .intro p {
+    display: block;
+    font-size: clamp(14px, 3.6vw, 18px);
+    margin: 4px 0 10px;
+  }
+
+  .intro p br {
+    display: none;
+  }
+
+  .intro:before {
+    left: auto;
+    right: 0;
+    top: -6px;
+    width: clamp(16px, 5vw, 28px);
+  }
+
+  #pick {
+    min-height: 44px;
+    padding: 12px 22px;
+  }
+
+  #lobby #modes {
+    max-width: 100%;
+    padding: 5px 0 0;
+    margin: 0 auto;
+    justify-content: center;
+  }
+
+  #write {
+    grid-area: 3 / 1 / 4 / -1;
+    position: relative;
+    inset: auto;
+    translate: none;
+    width: auto;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 2px 8px;
+    z-index: 2;
+  }
+
+  #write:after {
+    display: none;
+  }
+
+  #write .env {
+    display: block;
+    width: 48px;
+    margin: 0;
+    flex: none;
+    filter: drop-shadow(0 3px 3px #66102538);
+  }
+
+  footer {
+    grid-area: 4 / 1 / 5 / -1;
+    display: flex;
+    position: relative;
+    align-self: end;
+    width: 100%;
+    height: auto;
+    min-height: 24px;
+    padding: 0;
+    gap: 8px;
+    font-size: 9px;
+    letter-spacing: .04em;
+  }
+
+  #reveal {
+    min-height: 0;
+    flex: 1 0 auto;
+    gap: clamp(20px, 4svh, 48px);
+    padding: 24px 5%;
+  }
+
+  #lobby:not([hidden]) + #reveal {
+    inset: 0;
+    min-height: 100svh;
+    padding-top: 100px;
+  }
+
+  #reveal h1 {
+    font-size: clamp(32px, 8vw, 56px);
+    margin: 0;
+  }
+
+  #reveal h1:after {
+    left: auto;
+    right: -12px;
+    top: -15px;
+    width: .45em;
+  }
+
+  #sealed {
+    width: min(88vw, 64svh, 620px);
+  }
+
+  #openBtn {
+    min-height: 44px;
+  }
+
+  #desk {
+    min-height: 0;
+    flex: 1 0 auto;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 22px;
+    padding: 16px 4% 28px;
+  }
+
+  #preview {
+    position: relative;
+    top: auto;
+    order: -1;
+    flex-shrink: 0;
+    width: min(92vw, 560px);
+    max-height: none;
+  }
+
+  form {
+    width: min(100%, 480px);
+    max-width: none;
+  }
+
+  #editor {
+    padding-top: 0;
+  }
+
+  #editor textarea {
+    min-height: 112px;
+    height: auto;
+  }
+
+  #readActions {
+    width: min(100%, 340px);
+    margin-top: 0;
+  }
+
+  #readActions button,
+  #editor > button {
+    min-height: 44px;
+  }
+
+  #stamps,
+  #tools {
+    flex-wrap: wrap;
+  }
+
+  dialog {
+    padding: 20px 16px;
+  }
+
+  dialog h1 {
+    font-size: clamp(30px, 8vw, 44px);
+  }
+
+  .grid {
+    gap: 12px;
+    font-size: 13px;
+  }
+
+  output {
+    top: auto;
+    bottom: 12px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 350px) {
+  header {
+    padding-inline: 3%;
+    column-gap: 6px;
+  }
+
+  .brand {
+    font-size: 19px;
+  }
+
+  header aside {
+    gap: 5px;
+  }
+
+  header aside button {
+    font-size: 10px;
+  }
+
+  #sound {
+    width: 34px;
+    min-height: 34px;
+  }
+}
+
+@media (max-width: 350px) and (max-height: 650px) {
+  #lobby {
+    --cabinet-height: 260px;
+    padding-block: 8px 4px;
+    gap: 4px 0;
+  }
+
+  .intro h1 {
+    font-size: 29px;
+    margin-bottom: 5px;
+  }
+
+  .intro p {
+    margin: 3px 0 7px;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 900px) and (orientation: landscape) and (max-height: 520px) {
+  header {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-areas: "brand steps actions";
+    min-height: 54px;
+    padding: 4px 3%;
+  }
+
+  .brand {
+    font-size: 22px;
+  }
+
+  nav {
+    gap: 12px;
+  }
+
+  header aside {
+    justify-self: end;
+    gap: 8px;
+  }
+
+  #lobby {
+    --cabinet-height: clamp(260px, calc(100svh - 92px), 420px);
+    grid-template-rows: auto minmax(24px, 1fr);
+    padding: 4px 3%;
+    gap: 4px 0;
+  }
+
+  .word {
+    font-size: min(23vw, 32svh);
+  }
+
+  .intro {
+    grid-area: 1 / 1;
+    align-self: start;
+    padding: 5px 8px;
+  }
+
+  .intro h1 {
+    font-size: clamp(28px, 4.5vw, 38px);
+  }
+
+  .intro p {
+    font-size: 14px;
+    margin: 3px 0 6px;
+  }
+
+  #tray {
+    margin-bottom: 4px;
+  }
+
+  #write {
+    grid-area: 1 / 3;
+    align-self: center;
+    flex-direction: column;
+  }
+
+  #write .env {
+    width: 86px;
+  }
+
+  #visitor {
+    margin-bottom: 0;
+  }
+
+  footer {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+
+  #lobby:not([hidden]) + #reveal {
+    padding-top: 65px;
+  }
+}
